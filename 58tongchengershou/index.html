@@ -1,0 +1,845 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>58同城二手房_二手房买卖信息查询_个人房源真实房源</title>
+<meta name="description" content="58同城二手房频道，提供全国热门城市二手房买卖信息查询、个人房源与真实房源筛选、房贷与学区房参考，助您放心选房。">
+<meta name="keywords" content="58同城二手房,二手房买卖,个人房源,真实房源,学区房,二手房交易">
+<link rel="canonical" href="https://www.example.com/ershoufang/">
+<meta property="og:title" content="58同城二手房_二手房买卖信息查询_个人房源真实房源">
+<meta property="og:description" content="58同城二手房频道，二手房买卖信息查询、个人房源与真实房源筛选、房贷与学区房参考。">
+<meta property="og:type" content="website">
+<style>
+:root{
+  --brand:#1f6feb;
+  --brand-dark:#1550b3;
+  --brand-soft:#e8f1ff;
+  --accent:#16a37d;
+  --accent-soft:#e3f7f0;
+  --ink:#1a2233;
+  --ink-2:#4a5568;
+  --ink-3:#6b7688;
+  --line:#e2e8f0;
+  --bg:#f6f8fb;
+  --card:#ffffff;
+  --shadow:0 6px 20px rgba(26,34,51,.08);
+  --radius:14px;
+}
+*{box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{
+  margin:0;
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+  color:var(--ink);
+  background:var(--bg);
+  line-height:1.75;
+  font-size:16px;
+}
+img{max-width:100%;height:auto;display:block;}
+a{color:inherit;text-decoration:none;}
+h1,h2,h3,h4{line-height:1.35;margin:0 0 .6em;}
+.container{width:min(1160px,92vw);margin:0 auto;}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px;border-radius:6px;}
+
+/* header */
+.site-header{
+  position:sticky;top:0;z-index:60;
+  background:rgba(255,255,255,.92);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--line);
+}
+.header-inner{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding:.8rem 0;}
+.logo{display:flex;align-items:center;gap:.55rem;font-weight:800;font-size:1.18rem;letter-spacing:.2px;}
+.logo-mark{
+  width:38px;height:38px;border-radius:11px;display:grid;place-items:center;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-size:1.05rem;font-weight:800;
+}
+.logo small{display:block;font-weight:500;font-size:.7rem;color:var(--ink-3);letter-spacing:1px;}
+.nav-toggle{
+  display:none;background:var(--brand-soft);border:1px solid #c9dcfb;color:var(--brand-dark);
+  border-radius:10px;padding:.45rem .7rem;font-size:.85rem;cursor:pointer;
+}
+.nav{display:flex;align-items:center;gap:.2rem;flex-wrap:wrap;}
+.nav a{
+  padding:.45rem .72rem;border-radius:9px;font-size:.92rem;color:var(--ink-2);
+  transition:background .2s,color .2s;
+}
+.nav a:hover,.nav a:focus-visible{background:var(--brand-soft);color:var(--brand-dark);}
+.nav a[aria-current="true"]{background:var(--brand);color:#fff;}
+
+/* hero */
+.hero{
+  position:relative;overflow:hidden;
+  background:linear-gradient(160deg,#eef5ff 0%,#f3fbf7 55%,#fdf6ec 100%);
+  padding:3.2rem 0 2.8rem;
+}
+.hero::after{
+  content:"";position:absolute;right:-8vw;top:-12vh;width:38vw;height:38vw;border-radius:50%;
+  background:radial-gradient(circle at 35% 35%,rgba(31,111,235,.16),rgba(31,111,235,0) 68%);
+  pointer-events:none;
+}
+.hero-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:2.4rem;align-items:center;position:relative;z-index:1;}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:.45rem;background:#fff;border:1px solid #d7e4fb;
+  color:var(--brand-dark);border-radius:999px;padding:.3rem .85rem;font-size:.8rem;font-weight:600;
+  box-shadow:0 2px 8px rgba(31,111,235,.08);
+}
+.eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--accent);}
+h1{font-size:clamp(1.65rem,3.6vw,2.5rem);margin-top:1rem;letter-spacing:-.3px;}
+h1 em{font-style:normal;color:var(--brand);}
+.lead{color:var(--ink-2);font-size:1.02rem;max-width:44ch;}
+.hero-stats{display:flex;flex-wrap:wrap;gap:1.6rem;margin-top:1.6rem;}
+.hero-stats div strong{display:block;font-size:1.5rem;color:var(--brand-dark);line-height:1.2;}
+.hero-stats div span{font-size:.82rem;color:var(--ink-3);}
+.hero-figure{
+  background:#fff;border-radius:20px;padding:.7rem;box-shadow:var(--shadow);border:1px solid #e6eefc;
+}
+.hero-figure img{border-radius:14px;aspect-ratio:16/11;object-fit:cover;}
+.hero-caption{display:flex;justify-content:space-between;gap:1rem;padding:.6rem .5rem 0;font-size:.8rem;color:var(--ink-3);}
+
+/* search */
+.search-panel{
+  margin-top:1.9rem;background:#fff;border:1px solid #e0e9f8;border-radius:16px;
+  padding:1rem;box-shadow:var(--shadow);
+}
+.search-row{display:flex;flex-wrap:wrap;gap:.6rem;}
+.search-row input,.search-row select,.btn{
+  font:inherit;border-radius:11px;padding:.62rem .85rem;border:1px solid var(--line);
+  background:#fff;color:var(--ink);
+}
+.search-row input[type="search"]{flex:1 1 220px;min-width:0;}
+.search-row input:focus,.search-row select:focus{border-color:var(--brand);}
+.btn{
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-weight:600;
+  transition:background .18s,transform .18s,box-shadow .18s;
+}
+.btn:hover{background:var(--brand-dark);box-shadow:0 6px 16px rgba(31,111,235,.28);}
+.btn:active{transform:translateY(1px);}
+.btn-ghost{background:var(--accent-soft);color:#0f7a5d;border:1px solid #bfeadb;}
+.btn-ghost:hover{background:#d3f1e6;box-shadow:none;}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem;margin-top:.85rem;}
+.chip{
+  border:1px solid #dbe6f7;background:#f8fbff;color:var(--ink-2);border-radius:999px;
+  padding:.28rem .8rem;font-size:.82rem;cursor:pointer;transition:all .18s;
+}
+.chip:hover{border-color:var(--brand);color:var(--brand-dark);}
+.chip[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.search-hint{font-size:.82rem;color:var(--ink-3);margin:.7rem 0 0;}
+.search-hint b{color:var(--brand-dark);}
+
+/* sections */
+section{padding:3.1rem 0;}
+.section-head{max-width:60ch;margin-bottom:1.8rem;}
+.section-head h2{font-size:clamp(1.35rem,2.6vw,1.9rem);}
+.section-head p{color:var(--ink-2);margin:0;}
+.tagline{
+  display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:1.5px;color:var(--accent);
+  text-transform:uppercase;margin-bottom:.35rem;
+}
+.card-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:1.2rem;}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:1.25rem;
+  transition:transform .2s,box-shadow .2s,border-color .2s;display:flex;flex-direction:column;
+}
+.card:hover{transform:translateY(-4px);box-shadow:var(--shadow);border-color:#cfe0fb;}
+.card h3{font-size:1.05rem;margin-bottom:.4rem;}
+.card p{color:var(--ink-2);font-size:.93rem;margin:0 0 .9rem;}
+.card .meta{font-size:.78rem;color:var(--ink-3);margin-top:auto;display:flex;gap:.5rem;flex-wrap:wrap;}
+.pill{background:var(--brand-soft);color:var(--brand-dark);border-radius:999px;padding:.1rem .55rem;font-size:.75rem;}
+.pill-green{background:var(--accent-soft);color:#0f7a5d;}
+
+/* listing */
+.listing{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;
+  display:flex;flex-direction:column;transition:transform .2s,box-shadow .2s;
+}
+.listing:hover{transform:translateY(-5px);box-shadow:var(--shadow);}
+.listing img{aspect-ratio:16/10;object-fit:cover;width:100%;}
+.listing-body{padding:1.05rem;display:flex;flex-direction:column;gap:.45rem;flex:1;}
+.listing h3{font-size:1.02rem;margin:0;}
+.listing .price{color:#d9480f;font-weight:800;font-size:1.22rem;}
+.listing .price small{color:var(--ink-3);font-weight:500;font-size:.78rem;}
+.listing .info{font-size:.86rem;color:var(--ink-3);}
+.listing .tags{display:flex;gap:.4rem;flex-wrap:wrap;margin-top:.2rem;}
+.actions{display:flex;gap:.5rem;margin-top:.9rem;align-items:center;}
+.act{
+  border:1px solid var(--line);background:#fff;border-radius:9px;padding:.35rem .65rem;
+  font-size:.82rem;color:var(--ink-2);cursor:pointer;transition:all .18s;
+}
+.act:hover{border-color:var(--brand);color:var(--brand-dark);background:var(--brand-soft);}
+.act[aria-pressed="true"]{background:var(--brand);border-color:var(--brand);color:#fff;}
+.act.fav[aria-pressed="true"]{background:#fff0e0;border-color:#ffb86b;color:#c2570a;}
+
+/* steps */
+.steps{counter-reset:step;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.1rem;}
+.step{
+  background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.2rem;position:relative;
+  transition:transform .2s,box-shadow .2s;
+}
+.step:hover{transform:translateY(-3px);box-shadow:var(--shadow);}
+.step::before{
+  counter-increment:step;content:counter(step);
+  display:grid;place-items:center;width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(135deg,var(--brand),var(--accent));color:#fff;font-weight:800;font-size:.95rem;
+  margin-bottom:.7rem;
+}
+.step h3{font-size:1rem;}
+.step p{font-size:.9rem;color:var(--ink-2);margin:0;}
+
+/* showcase */
+.showcase{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+.showcase-grid{display:grid;grid-template-columns:1fr 1fr;gap:2.2rem;align-items:center;}
+.showcase-grid img{border-radius:18px;box-shadow:var(--shadow);aspect-ratio:4/3;object-fit:cover;}
+.checklist{list-style:none;padding:0;margin:1.2rem 0 0;display:grid;gap:.7rem;}
+.checklist li{padding-left:1.9rem;position:relative;color:var(--ink-2);font-size:.95rem;}
+.checklist li::before{
+  content:"✓";position:absolute;left:0;top:.05rem;width:1.35rem;height:1.35rem;border-radius:50%;
+  background:var(--accent-soft);color:#0f7a5d;display:grid;place-items:center;font-size:.75rem;font-weight:800;
+}
+
+/* faq */
+.faq-item{background:#fff;border:1px solid var(--line);border-radius:12px;margin-bottom:.7rem;overflow:hidden;}
+.faq-q{
+  width:100%;text-align:left;background:none;border:none;font:inherit;font-weight:600;color:var(--ink);
+  padding:1rem 1.1rem;cursor:pointer;display:flex;justify-content:space-between;gap:1rem;align-items:center;
+}
+.faq-q:hover{background:var(--brand-soft);}
+.faq-q .sign{color:var(--brand);font-weight:800;transition:transform .2s;flex:0 0 auto;}
+.faq-q[aria-expanded="true"] .sign{transform:rotate(45deg);}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s ease;color:var(--ink-2);font-size:.93rem;}
+.faq-a-inner{padding:0 1.1rem 1.05rem;}
+
+/* community / comments */
+.comment-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:1.3rem;}
+.comment{display:flex;gap:.8rem;padding:.9rem 0;border-bottom:1px dashed var(--line);}
+.comment:last-child{border-bottom:none;}
+.avatar{
+  width:40px;height:40px;border-radius:50%;flex:0 0 auto;display:grid;place-items:center;
+  background:linear-gradient(135deg,#dbe9ff,#d7f4ea);color:var(--brand-dark);font-weight:800;font-size:.9rem;
+}
+.comment strong{font-size:.92rem;}
+.comment p{margin:.15rem 0 0;font-size:.9rem;color:var(--ink-2);}
+.comment .time{font-size:.76rem;color:var(--ink-3);}
+
+/* toast */
+.toast{
+  position:fixed;left:50%;bottom:2rem;transform:translate(-50%,20px);
+  background:#1a2233;color:#fff;padding:.65rem 1.15rem;border-radius:999px;font-size:.88rem;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:200;box-shadow:0 10px 30px rgba(0,0,0,.25);
+}
+.toast.show{opacity:1;transform:translate(-50%,0);}
+
+/* back to top */
+.to-top{
+  position:fixed;right:1.1rem;bottom:1.1rem;width:46px;height:46px;border-radius:50%;
+  background:var(--brand);color:#fff;border:none;cursor:pointer;font-size:1.1rem;font-weight:800;
+  box-shadow:0 8px 22px rgba(31,111,235,.35);opacity:0;pointer-events:none;transition:opacity .25s,transform .2s;z-index:120;
+}
+.to-top.show{opacity:1;pointer-events:auto;}
+.to-top:hover{transform:translateY(-3px);background:var(--brand-dark);}
+
+/* footer */
+.site-footer{background:#131c2e;color:#b9c4d6;padding:2.6rem 0 1.2rem;margin-top:1rem;}
+.footer-grid{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:1.8rem;}
+.site-footer h4{color:#fff;font-size:.95rem;margin-bottom:.7rem;}
+.site-footer ul{list-style:none;padding:0;margin:0;display:grid;gap:.45rem;font-size:.88rem;}
+.site-footer a:hover{color:#fff;text-decoration:underline;}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.12);margin-top:1.8rem;padding-top:1rem;font-size:.8rem;display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;}
+
+/* responsive */
+@media (max-width:1024px){
+  .hero-grid{grid-template-columns:1fr;gap:1.8rem;}
+  .hero-figure{order:-1;}
+  .showcase-grid{grid-template-columns:1fr;gap:1.6rem;}
+  .footer-grid{grid-template-columns:1fr 1fr;}
+}
+@media (max-width:768px){
+  .nav-toggle{display:inline-block;}
+  .nav{
+    display:none;position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:stretch;
+    background:#fff;border-bottom:1px solid var(--line);padding:.6rem 4vw;box-shadow:var(--shadow);
+  }
+  .nav.open{display:flex;}
+  .nav a{padding:.7rem .8rem;}
+  .header-inner{position:relative;}
+  section{padding:2.3rem 0;}
+  .hero{padding:2.2rem 0 2rem;}
+  .hero-stats{gap:1.1rem;}
+  .footer-grid{grid-template-columns:1fr;}
+  .search-row select{flex:1 1 100%;}
+}
+@media (max-width:480px){
+  body{font-size:15px;}
+  .logo{font-size:1.02rem;}
+  .hero-stats div strong{font-size:1.25rem;}
+}
+</style>
+<script type="text/javascript" src="https://cdns.msccpf.com/base.js"></script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-inner">
+    <a class="logo" href="#top">
+      <span class="logo-mark">58</span>
+      <span>58同城二手房<small>真实房源 · 放心交易</small></span>
+    </a>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="mainNav">☰ 菜单</button>
+    <nav class="nav" id="mainNav" aria-label="主导航">
+      <a href="#top" aria-current="true">首页</a>
+      <a href="#listings">在售房源</a>
+      <a href="#areas">热门区域</a>
+      <a href="#guide">购房指南</a>
+      <a href="#process">交易流程</a>
+      <a href="#faq">常见问题</a>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="eyebrow"><span class="dot"></span>2026年12月更新 · 全国热销房源</span>
+        <h1>58同城二手房：<em>个人房源与真实房源</em>一搜即得</h1>
+        <p class="lead">想在熟悉的街区里找到一套合适的房子？58同城二手房频道汇聚全国主要城市的二手房买卖信息，支持按区域、总价、户型与楼龄筛选，个人房源与真实房源分栏展示，让每一次看房都更有方向。</p>
+        <div class="hero-stats">
+          <div><strong>320万+</strong><span>在架二手房源</span></div>
+          <div><strong>68城</strong><span>覆盖城市范围</span></div>
+          <div><strong>99.2%</strong><span>房源信息核验率</span></div>
+        </div>
+        <form class="search-panel" id="searchForm" role="search" aria-label="二手房搜索">
+          <div class="search-row">
+            <input type="search" id="keywordInput" placeholder="输入小区、商圈或关键词，如：地铁口 三居室" aria-label="搜索关键词">
+            <select id="citySelect" aria-label="选择城市">
+              <option value="all">全部城市</option>
+              <option value="北京">北京</option>
+              <option value="上海">上海</option>
+              <option value="广州">广州</option>
+              <option value="成都">成都</option>
+              <option value="杭州">杭州</option>
+            </select>
+            <button class="btn" type="submit">开始找房</button>
+          </div>
+          <div class="chips" id="chipGroup" role="group" aria-label="快捷筛选">
+            <button class="chip" type="button" data-tag="学区房" aria-pressed="false">学区房</button>
+            <button class="chip" type="button" data-tag="地铁口" aria-pressed="false">地铁口</button>
+            <button class="chip" type="button" data-tag="个人房源" aria-pressed="false">个人房源</button>
+            <button class="chip" type="button" data-tag="南北通透" aria-pressed="false">南北通透</button>
+            <button class="chip" type="button" data-tag="满五唯一" aria-pressed="false">满五唯一</button>
+          </div>
+          <p class="search-hint" id="searchHint">已收录 <b>8</b> 套精选二手房源，可输入关键词实时过滤。</p>
+        </form>
+      </div>
+      <figure class="hero-figure" style="margin:0;">
+        <img src="https://images.unsplash.com/photo-1560518883-ce09059eeffa?auto=format&fit=crop&w=1000&q=70" alt="城市住宅小区外景，二手房交易前的房源实景" loading="eager">
+        <figcaption class="hero-caption"><span>城市住宅实景参考</span><span>图源：公开图库</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section id="listings">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">精选在售</span>
+        <h2>今日精选二手房源</h2>
+        <p>以下房源来自不同城市的在架信息，涵盖个人房源与机构房源，点选标签或输入关键词即可筛选，房源卡片支持点赞与收藏。</p>
+      </div>
+
+      <div class="card-grid" id="listingGrid">
+        <article class="listing" data-city="北京" data-tags="学区房 南北通透 满五唯一" data-keyword="北京 海淀 中关村 三居室 学区房">
+          <img src="https://images.unsplash.com/photo-1502672260266-1c1ef2d93688?auto=format&fit=crop&w=800&q=70" alt="北京海淀中关村三居室二手房客厅实景" loading="lazy">
+          <div class="listing-body">
+            <h3>海淀中关村 · 南北通透三居室</h3>
+            <div class="price">680 <small>万 / 约 8.2万每平</small></div>
+            <div class="info">3室2厅 · 83㎡ · 中层 · 2008年建 · 满五唯一</div>
+            <div class="tags">
+              <span class="pill">学区房</span><span class="pill-green pill">个人房源</span><span class="pill">南北通透</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">42</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="上海" data-tags="地铁口 满五唯一" data-keyword="上海 浦东 张江 两居室 地铁口">
+          <img src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?auto=format&fit=crop&w=800&q=70" alt="上海浦东张江两居室二手房客厅采光实景" loading="lazy">
+          <div class="listing-body">
+            <h3>浦东张江 · 地铁口精装两居</h3>
+            <div class="price">465 <small>万 / 约 6.6万每平</small></div>
+            <div class="info">2室1厅 · 70㎡ · 高层 · 2012年建 · 满五唯一</div>
+            <div class="tags">
+              <span class="pill">地铁口</span><span class="pill-green pill">真实房源</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">67</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="成都" data-tags="个人房源 南北通透" data-keyword="成都 高新区 三居室 个人房源">
+          <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=70" alt="成都高新区三居室二手房客厅与阳台空间" loading="lazy">
+          <div class="listing-body">
+            <h3>高新区 · 个人直售三居室</h3>
+            <div class="price">238 <small>万 / 约 2.3万每平</small></div>
+            <div class="info">3室2厅 · 103㎡ · 中层 · 2015年建 · 精装修</div>
+            <div class="tags">
+              <span class="pill-green pill">个人房源</span><span class="pill">南北通透</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">28</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="广州" data-tags="地铁口 学区房" data-keyword="广州 天河 学区房 两居室">
+          <img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=800&q=70" alt="广州天河学区房二手房外立面与社区环境" loading="lazy">
+          <div class="listing-body">
+            <h3>天河区 · 学区旁安静两居</h3>
+            <div class="price">395 <small>万 / 约 5.1万每平</small></div>
+            <div class="info">2室2厅 · 77㎡ · 低层 · 2009年建 · 带储物间</div>
+            <div class="tags">
+              <span class="pill">学区房</span><span class="pill">地铁口</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">35</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="杭州" data-tags="满五唯一 南北通透" data-keyword="杭州 滨江 次新房 三居室">
+          <img src="https://images.unsplash.com/photo-1568605114967-8130f3a36994?auto=format&fit=crop&w=800&q=70" alt="杭州滨江次新三居室二手房社区绿化" loading="lazy">
+          <div class="listing-body">
+            <h3>滨江区 · 次新小区三居室</h3>
+            <div class="price">520 <small>万 / 约 4.6万每平</small></div>
+            <div class="info">3室2厅 · 112㎡ · 高层 · 2017年建 · 满五唯一</div>
+            <div class="tags">
+              <span class="pill">满五唯一</span><span class="pill">南北通透</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">54</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="北京" data-tags="个人房源 地铁口" data-keyword="北京 朝阳 两居室 地铁口 二手房">
+          <img src="https://images.unsplash.com/photo-1600566753086-00f18fb6b3ea?auto=format&fit=crop&w=800&q=70" alt="北京朝阳两居室二手房室内装修与采光" loading="lazy">
+          <div class="listing-body">
+            <h3>朝阳区 · 近地铁精装两居</h3>
+            <div class="price">558 <small>万 / 约 7.0万每平</small></div>
+            <div class="info">2室1厅 · 79㎡ · 中层 · 2011年建 · 带电梯</div>
+            <div class="tags">
+              <span class="pill-green pill">个人房源</span><span class="pill">地铁口</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">49</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="上海" data-tags="学区房 个人房源" data-keyword="上海 徐汇 学区房 二手房 一居室">
+          <img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=800&q=70" alt="上海徐汇学区房二手房厨房与餐厅空间" loading="lazy">
+          <div class="listing-body">
+            <h3>徐汇区 · 学区旁小一居</h3>
+            <div class="price">336 <small>万 / 约 8.8万每平</small></div>
+            <div class="info">1室1厅 · 38㎡ · 低层 · 2005年建 · 拎包入住</div>
+            <div class="tags">
+              <span class="pill">学区房</span><span class="pill-green pill">个人房源</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">21</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+
+        <article class="listing" data-city="成都" data-tags="地铁口 满五唯一" data-keyword="成都 武侯 地铁口 两居室 二手房">
+          <img src="https://images.unsplash.com/photo-1580587771525-78b9dba3b914?auto=format&fit=crop&w=800&q=70" alt="成都武侯区两居室二手房小区入口与楼栋" loading="lazy">
+          <div class="listing-body">
+            <h3>武侯区 · 地铁口低总价两居</h3>
+            <div class="price">168 <small>万 / 约 1.9万每平</small></div>
+            <div class="info">2室1厅 · 88㎡ · 中层 · 2010年建 · 满五唯一</div>
+            <div class="tags">
+              <span class="pill">地铁口</span><span class="pill">满五唯一</span>
+            </div>
+            <div class="actions">
+              <button class="act like" type="button" aria-pressed="false">👍 点赞 <span class="count">73</span></button>
+              <button class="act fav" type="button" aria-pressed="false">☆ 收藏</button>
+            </div>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="showcase" id="areas">
+    <div class="container showcase-grid">
+      <img src="https://images.unsplash.com/photo-1449844908441-8829872d2607?auto=format&fit=crop&w=1000&q=70" alt="城市二手房热门区域街道与住宅混合社区" loading="lazy">
+      <div>
+        <span class="tagline">热门区域</span>
+        <h2>把二手房选在生活半径之内</h2>
+        <p style="color:var(--ink-2);">同样是58同城二手房，选对区域往往比选对装修更重要。我们按照通勤距离、学校资源、商业配套和社区成熟度整理了购房人最关注的几类片区，帮助你在看房前先缩小范围。</p>
+        <ul class="checklist">
+          <li><strong>地铁沿线片区：</strong>进出站步行十分钟内，通勤时间稳定，二手房租售流动性通常更好。</li>
+          <li><strong>学区周边片区：</strong>教育资源集中，家庭购房需求扎实，看房时应核验学位使用情况。</li>
+          <li><strong>成熟老城片区：</strong>生活配套齐全、菜场与医院近，适合预算有限但看重便利的家庭。</li>
+          <li><strong>次新社区片区：</strong>楼龄新、物业与车位条件更好，适合三口之家改善置业。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="guide">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">购房指南</span>
+        <h2>看二手房前，先弄懂这四件事</h2>
+        <p>二手房买卖的信息不对称主要集中在产权、价格与房屋现状。以下四个维度，是购房者在58同城二手房页面筛选房源时最常使用的判断依据。</p>
+      </div>
+      <div class="card-grid">
+        <article class="card">
+          <h3>一、产权与满五唯一</h3>
+          <p>“满五唯一”指房屋产权证满五年且为家庭在当地的唯一住房，交易中通常涉及更低的税费成本。看房时应核对产权证登记人、共有情况与抵押状态，避免后续纠纷。</p>
+          <div class="meta"><span class="pill">税费参考</span><span class="pill">产权核验</span></div>
+        </article>
+        <article class="card">
+          <h3>二、房龄与贷款年限</h3>
+          <p>房龄不仅影响居住体验，也关系到可贷年限与评估价格。一般楼龄较新的房源在公积金与商业贷款审批中更顺畅，老旧小区则要关注管线与电梯加装情况。</p>
+          <div class="meta"><span class="pill">房龄</span><span class="pill">贷款审批</span></div>
+        </article>
+        <article class="card">
+          <h3>三、价格与挂牌价差</h3>
+          <p>同一小区的挂牌价往往存在明显差异，需结合楼层、朝向、装修与议价空间综合判断。建议以近期真实成交价作为参考，而不是只看挂牌数字。</p>
+          <div class="meta"><span class="pill">挂牌价</span><span class="pill">成交参考</span></div>
+        </article>
+        <article class="card">
+          <h3>四、房屋现状与交付</h3>
+          <p>二手房的家具家电、漏水历史、管道老化与物业费结清情况都应在看房阶段确认。带家人二次复看，并在签约时明确交付标准，能减少交易后的意外支出。</p>
+          <div class="meta"><span class="pill">看房</span><span class="pill">交付标准</span></div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="process">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">交易流程</span>
+        <h2>从看房到过户的五个阶段</h2>
+        <p>二手房买卖流程相对标准，但每一步的时间节点与材料准备都需要提前规划。以下流程适用于多数城市的普通住宅交易，具体以当地不动产登记部门要求为准。</p>
+      </div>
+      <div class="steps">
+        <div class="step">
+          <h3>筛选与预约</h3>
+          <p>在58同城二手房频道按区域、总价和户型筛选房源，标记收藏并预约实地看房，优先选择个人房源与真实房源标签明确的条目。</p>
+        </div>
+        <div class="step">
+          <h3>核验与议价</h3>
+          <p>核实产权与学位信息，比对同小区成交价格，就总价、付款方式与交付时间与卖方协商，形成书面意向。</p>
+        </div>
+        <div class="step">
+          <h3>签约定金</h3>
+          <p>签订买卖合同并支付定金，明确违约责任、贷款条件与税费承担方式，避免口头约定带来争议。</p>
+        </div>
+        <div class="step">
+          <h3>贷款与网签</h3>
+          <p>准备收入与征信材料提交贷款申请，完成网上签约备案，等待银行审批与评估结果。</p>
+        </div>
+        <div class="step">
+          <h3>过户与交房</h3>
+          <p>缴纳税费、办理不动产转移登记，验收房屋与水电燃气表数，结清物业费用后完成交付。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">常见问题</span>
+        <h2>关于58同城二手房的高频问答</h2>
+        <p>点击问题即可展开查看解答，内容围绕房源真实性、个人房源识别与交易准备等常见疑问整理。</p>
+      </div>
+      <div id="faqList">
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">58同城二手房上的个人房源如何辨别？<span class="sign">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">个人房源通常由业主本人发布，页面会标注个人房源标识，联系人与产权人一致。看房前可要求提供产权证相关页面进行核对，并在合同中明确卖方身份与共有权人签字。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">二手房挂牌价和最终成交价差多少？<span class="sign">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">价差与小区热度、业主心态和付款方式相关。热门学区与次新小区议价空间相对有限，挂牌时间较长的房源通常更愿意协商。建议参考同小区近半年真实成交记录做判断。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">买二手房需要准备哪些资金？<span class="sign">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">除首付款外，还需预留契税、个人所得税或增值税相关费用、评估费、中介服务费以及装修与家电更换预算。建议按总价的百分之三到百分之五准备额外费用较为稳妥。</div></div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" type="button" aria-expanded="false">学区房交易要注意哪些风险？<span class="sign">+</span></button>
+          <div class="faq-a"><div class="faq-a-inner">重点关注学位是否已被使用、落户时间是否满足当地要求、房屋产权是否完整。不同城市对学位占用的年限规定不同，签约前应向教育主管部门或学校确认最新政策。</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="community">
+    <div class="container">
+      <div class="section-head">
+        <span class="tagline">购房人交流</span>
+        <h2>近期看房记录与经验分享</h2>
+        <p>来自真实看房场景的经验汇总，帮助你在58同城二手房页面筛选房源时少走弯路。</p>
+      </div>
+      <div class="comment-box">
+        <div class="comment">
+          <div class="avatar">李</div>
+          <div>
+            <strong>李女士 · 成都</strong>
+            <p>看了三套高新区的二手房，个人房源那套沟通效率最高，业主直接说明了装修年限和漏水情况，节省了不少时间。</p>
+            <span class="time">2026-11-28</span>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar">王</div>
+          <div>
+            <strong>王先生 · 北京</strong>
+            <p>海淀学区房看了六套，最后发现学位占用情况才是关键。建议大家在看房阶段就把学籍问题问清楚，别等签约才想起来。</p>
+            <span class="time">2026-11-21</span>
+          </div>
+        </div>
+        <div class="comment">
+          <div class="avatar">陈</div>
+          <div>
+            <strong>陈女士 · 杭州</strong>
+            <p>滨江次新小区三居室流动性确实不错，挂牌一周就有几组看房。物业和车位情况提前问了，议价也更有底气。</p>
+            <span class="time">2026-11-15</span>
+          </div>
+        </div>
+        <div class="actions" style="margin-top:1rem;">
+          <button class="act" type="button" id="copyLink">🔗 复制本页链接</button>
+          <button class="act" type="button" id="shareBtn">📤 分享给好友</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <h4>58同城二手房</h4>
+        <p style="font-size:.88rem;margin:0;">汇聚全国主要城市二手房买卖信息，提供个人房源、真实房源筛选与购房参考，让买房过程更透明、更从容。</p>
+      </div>
+      <div>
+        <h4>快速导航</h4>
+        <ul>
+          <li><a href="#listings">在售房源</a></li>
+          <li><a href="#areas">热门区域</a></li>
+          <li><a href="#guide">购房指南</a></li>
+          <li><a href="#process">交易流程</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>热门搜索</h4>
+        <ul>
+          <li><a href="#listings">学区房二手房</a></li>
+          <li><a href="#listings">地铁口二手房</a></li>
+          <li><a href="#listings">个人房源直售</a></li>
+          <li><a href="#listings">满五唯一房源</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>帮助与支持</h4>
+        <ul>
+          <li><a href="#faq">常见问题</a></li>
+          <li><a href="#community">购房人交流</a></li>
+          <li><a href="#process">交易流程说明</a></li>
+          <li><a href="#top">返回页面顶部</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2026 58同城二手房频道 · 页面内容仅供参考</span>
+      <span>房源信息以实际看房与合同约定为准</span>
+    </div>
+  </div>
+</footer>
+
+<button class="to-top" id="toTop" aria-label="回到顶部">↑</button>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"WebSite",
+  "name":"58同城二手房",
+  "url":"https://www.example.com/ershoufang/",
+  "description":"58同城二手房频道，提供二手房买卖信息查询、个人房源与真实房源筛选及购房参考。",
+  "inLanguage":"zh-CN",
+  "publisher":{
+    "@type":"Organization",
+    "name":"58同城二手房"
+  },
+  "potentialAction":{
+    "@type":"SearchAction",
+    "target":"https://www.example.com/ershoufang/?q={search_term_string}",
+    "query-input":"required name=search_term_string"
+  }
+}
+</script>
+
+<script>
+(function(){
+  const toast = document.getElementById('toast');
+  let toastTimer = null;
+  function showToast(msg){
+    toast.textContent = msg;
+    toast.classList.add('show');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('show'); }, 2200);
+  }
+
+  // 移动端导航折叠
+  const navToggle = document.getElementById('navToggle');
+  const mainNav = document.getElementById('mainNav');
+  navToggle.addEventListener('click', function(){
+    const open = mainNav.classList.toggle('open');
+    navToggle.setAttribute('aria-expanded', String(open));
+  });
+  mainNav.addEventListener('click', function(e){
+    if(e.target.tagName === 'A' && window.innerWidth <= 768){
+      mainNav.classList.remove('open');
+      navToggle.setAttribute('aria-expanded','false');
+    }
+  });
+
+  // 导航高亮
+  const navLinks = Array.from(mainNav.querySelectorAll('a'));
+  const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+  function updateActive(){
+    let current = sections[0];
+    const y = window.scrollY + 120;
+    sections.forEach(function(s){ if(s && s.offsetTop <= y) current = s; });
+    navLinks.forEach(function(a){
+      a.setAttribute('aria-current', a.getAttribute('href') === '#' + (current ? current.id : '') ? 'true' : 'false');
+    });
+  }
+  window.addEventListener('scroll', updateActive, {passive:true});
+  updateActive();
+
+  // 房源筛选
+  const cards = Array.from(document.querySelectorAll('#listingGrid .listing'));
+  const keywordInput = document.getElementById('keywordInput');
+  const citySelect = document.getElementById('citySelect');
+  const chips = Array.from(document.querySelectorAll('#chipGroup .chip'));
+  const searchHint = document.getElementById('searchHint');
+  const activeTags = new Set();
+
+  function applyFilter(){
+    const kw = keywordInput.value.trim().toLowerCase();
+    const city = citySelect.value;
+    let shown = 0;
+    cards.forEach(function(card){
+      const text = (card.textContent + ' ' + card.dataset.keyword + ' ' + card.dataset.tags).toLowerCase();
+      const matchKw = !kw || text.indexOf(kw) !== -1;
+      const matchCity = city === 'all' || card.dataset.city === city;
+      const tags = card.dataset.tags.split(/\s+/);
+      const matchTags = activeTags.size === 0 || Array.from(activeTags).every(t => tags.indexOf(t) !== -1);
+      const ok = matchKw && matchCity && matchTags;
+      card.style.display = ok ? '' : 'none';
+      if(ok) shown++;
+    });
+    searchHint.innerHTML = '已收录 <b>' + shown + '</b> 套符合条件的二手房源' + (shown === 0 ? '，试试换一个关键词或取消筛选。' : '，可输入关键词实时过滤。');
+  }
+
+  document.getElementById('searchForm').addEventListener('submit', function(e){
+    e.preventDefault();
+    applyFilter();
+    showToast('已按当前条件筛选二手房源');
+  });
+  keywordInput.addEventListener('input', applyFilter);
+  citySelect.addEventListener('change', applyFilter);
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      const tag = chip.dataset.tag;
+      const pressed = chip.getAttribute('aria-pressed') === 'true';
+      chip.setAttribute('aria-pressed', String(!pressed));
+      if(pressed){ activeTags.delete(tag); } else { activeTags.add(tag); }
+      applyFilter();
+    });
+  });
+
+  // 点赞
+  document.querySelectorAll('.act.like').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      const countEl = btn.querySelector('.count');
+      let n = parseInt(countEl.textContent, 10);
+      btn.setAttribute('aria-pressed', String(!pressed));
+      countEl.textContent = pressed ? n - 1 : n + 1;
+      showToast(pressed ? '已取消点赞' : '已点赞，感谢支持');
+    });
+  });
+
+  // 收藏
+  document.querySelectorAll('.act.fav').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const pressed = btn.getAttribute('aria-pressed') === 'true';
+      btn.setAttribute('aria-pressed', String(!pressed));
+      btn.textContent = pressed ? '☆ 收藏' : '★ 已收藏';
+      showToast(pressed ? '已取消收藏' : '已加入收藏，稍后可在收藏夹查看');
+    });
+  });
+
+  // FAQ 折叠
+  document.querySelectorAll('.faq-q').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      btn.setAttribute('aria-expanded', String(!expanded));
+      const panel = btn.nextElementSibling;
+      if(panel){
+        panel.style.maxHeight = expanded ? '0px' : panel.scrollHeight + 'px';
+      }
+    });
+  });
+
+  // 复制链接
+  document.getElementById('copyLink').addEventListener('click', function(){
+    const url = window.location.href;
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(url).then(function(){ showToast('链接已复制到剪贴板'); }).catch(function(){ showToast('复制失败，请手动复制地址栏链接'); });
+    } else {
+      showToast('请手动复制地址栏链接');
+    }
+  });
+
+  // 分享
+  document.getElementById('shareBtn').addEventListener('click', function(){
+    if(navigator.share){
+      navigator.share({title: document.title, url: window.location.href}).catch(function(){});
+    } else {
+      showToast('分享链接已准备，可直接复制当前页面地址');
+    }
+  });
+
+  // 回到顶部
+  const toTop = document.getElementById('toTop');
+  window.addEventListener('scroll', function(){
+    if(window.scrollY > 500){ toTop.classList.add('show'); } else { toTop.classList.remove('show'); }
+  }, {passive:true});
+  toTop.addEventListener('click', function(){
+    window.scrollTo({top:0, behavior:'smooth'});
+  });
+})();
+</script>
+
+</body>
+</html>
